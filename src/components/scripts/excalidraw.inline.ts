@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { isInteractive } from "../../util/interaction";
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 5;
 const ZOOM_STEP = 0.15;
@@ -89,6 +90,35 @@ function initPanZoom(page) {
   }
 
   positionOverlays();
+
+  // Overlays follow the drawing when its box changes size: the page's sidebar opens, the window
+  // is resized.
+  if (typeof ResizeObserver !== "undefined") {
+    var resizeObserver = new ResizeObserver(function () {
+      positionOverlays();
+    });
+    resizeObserver.observe(container);
+    window.addCleanup(function () {
+      resizeObserver.disconnect();
+    });
+  }
+
+  // `enableInteraction` applies to embeds and popovers; a drawing page can always be panned and
+  // zoomed. Without interaction: no pan and zoom, but embeds and links stay where they are
+  // drawn and can be clicked.
+  var drawing = page.classList.contains("excalidraw-page")
+    ? page
+    : page.querySelector(".excalidraw-page");
+  if (drawing) {
+    var embed = drawing.closest(".transclude");
+    var interactive = isInteractive({
+      embedded: embed !== null || drawing.closest(".popover-inner") !== null,
+      alias: embed ? embed.getAttribute("data-embed-alias") : null,
+      enableInteraction: drawing.getAttribute("data-enable-interaction") !== "false",
+    });
+    drawing.setAttribute("data-interactive", String(interactive));
+    if (!interactive) return;
+  }
 
   function applyTransform() {
     svg.style.transform = "translate(" + panX + "px, " + panY + "px) scale(" + zoom + ")";

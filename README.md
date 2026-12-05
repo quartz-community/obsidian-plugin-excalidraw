@@ -46,11 +46,11 @@ layout:
 
 ## Configuration
 
-| Option              | Type      | Default  | Description                                                                                      |
-| ------------------- | --------- | -------- | ------------------------------------------------------------------------------------------------ |
-| `enableInteraction` | `boolean` | `true`   | Whether to enable pan and zoom interaction on the drawing.                                       |
-| `darkMode`          | `string`  | `"auto"` | `"auto"` follows the site's light/dark mode; `"light"` or `"dark"` fix the drawing's background. |
-| `exportPadding`     | `number`  | `20`     | Padding around the drawing content in pixels.                                                    |
+| Option              | Type      | Default  | Description                                                                                                                                                                                                                                                                |
+| ------------------- | --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enableInteraction` | `boolean` | `true`   | Whether embedded drawings (`![[drawing.excalidraw]]`) and popover previews can be panned and zoomed; `false` shows them as still images. Drawing pages always can. Override it per embed with `![[drawing.excalidraw\|static]]` or `![[drawing.excalidraw\|interactive]]`. |
+| `darkMode`          | `string`  | `"auto"` | `"auto"` follows the site's light/dark mode; `"light"` or `"dark"` fix the drawing's background.                                                                                                                                                                           |
+| `exportPadding`     | `number`  | `20`     | Padding around the drawing content in pixels.                                                                                                                                                                                                                              |
 
 ## Supported file formats
 

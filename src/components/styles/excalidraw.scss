@@ -208,6 +208,7 @@
 
 .page[data-frame="excalidraw"] .excalidraw-frame {
   position: relative;
+  box-sizing: border-box; // the open sidebar's padding narrows the drawing instead of widening it
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -503,4 +504,20 @@
   .excalidraw-controls {
     display: none;
   }
+}
+
+// An embed with `enableInteraction: false` or `|static`: a picture, not a canvas. Touches
+// scroll the page.
+.excalidraw-page[data-interactive="false"] .excalidraw-container {
+  cursor: default;
+  touch-action: auto;
+
+  &:active {
+    cursor: default;
+  }
+}
+
+// the zoom buttons wait for the script, which knows whether the drawing is interactive
+.excalidraw-page:not([data-interactive="true"]) .excalidraw-controls {
+  display: none;
 }

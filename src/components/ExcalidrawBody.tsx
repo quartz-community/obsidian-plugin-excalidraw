@@ -170,7 +170,9 @@ export default ((userOpts?: ExcalidrawPageOptions) => {
         class="excalidraw-page"
         role="img"
         aria-label={fileData.frontmatter?.title ?? "Excalidraw drawing"}
+        data-enable-interaction={String(options.enableInteraction !== false)}
       >
+        {/* shown by the script when the drawing can be panned and zoomed (see isInteractive) */}
         <div class="excalidraw-controls">
           <button class="excalidraw-zoom-in" type="button" aria-label="Zoom in">
             +

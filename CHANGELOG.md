@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.5
+
+### Patch Changes
+
+- 7456aff: Arrowheads follow dark mode like the rest of the drawing, instead of keeping their light-mode colour.
+
 ## 1.1.4
 
 ### Patch Changes

@@ -504,3 +504,13 @@
     display: none;
   }
 }
+
+// `enableInteraction: false`: a picture, not a canvas. Touches scroll the page.
+.excalidraw-static .excalidraw-container {
+  cursor: default;
+  touch-action: auto;
+
+  &:active {
+    cursor: default;
+  }
+}

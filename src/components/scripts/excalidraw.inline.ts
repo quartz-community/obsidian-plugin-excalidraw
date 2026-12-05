@@ -90,6 +90,19 @@ function initPanZoom(page) {
 
   positionOverlays();
 
+  // `enableInteraction: false`: no pan and zoom, but embeds and links stay where they are
+  // drawn and can be clicked.
+  var drawing = page.classList.contains("excalidraw-page")
+    ? page
+    : page.querySelector(".excalidraw-page");
+  if (drawing && drawing.classList.contains("excalidraw-static")) {
+    window.addEventListener("resize", positionOverlays);
+    window.addCleanup(function () {
+      window.removeEventListener("resize", positionOverlays);
+    });
+    return;
+  }
+
   function applyTransform() {
     svg.style.transform = "translate(" + panX + "px, " + panY + "px) scale(" + zoom + ")";
     positionOverlays();

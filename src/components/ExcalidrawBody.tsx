@@ -165,23 +165,26 @@ export default ((userOpts?: ExcalidrawPageOptions) => {
     };
     const result = renderToSvg(data, options, renderCtx);
 
+    const interactive = options.enableInteraction !== false;
     return (
       <article
-        class="excalidraw-page"
+        class={interactive ? "excalidraw-page" : "excalidraw-page excalidraw-static"}
         role="img"
         aria-label={fileData.frontmatter?.title ?? "Excalidraw drawing"}
       >
-        <div class="excalidraw-controls">
-          <button class="excalidraw-zoom-in" type="button" aria-label="Zoom in">
-            +
-          </button>
-          <button class="excalidraw-zoom-out" type="button" aria-label="Zoom out">
-            −
-          </button>
-          <button class="excalidraw-reset" type="button" aria-label="Reset view">
-            ⟲
-          </button>
-        </div>
+        {interactive && (
+          <div class="excalidraw-controls">
+            <button class="excalidraw-zoom-in" type="button" aria-label="Zoom in">
+              +
+            </button>
+            <button class="excalidraw-zoom-out" type="button" aria-label="Zoom out">
+              −
+            </button>
+            <button class="excalidraw-reset" type="button" aria-label="Reset view">
+              ⟲
+            </button>
+          </div>
+        )}
         <div class="excalidraw-container" dangerouslySetInnerHTML={{ __html: result.svg }} />
         <div
           class="excalidraw-overlays"
@@ -192,7 +195,7 @@ export default ((userOpts?: ExcalidrawPageOptions) => {
         >
           {result.overlays.map((o) => renderOverlay(o))}
         </div>
-        {options.enableInteraction !== false && (
+        {interactive && (
           <script
             type="application/json"
             class="excalidraw-data"

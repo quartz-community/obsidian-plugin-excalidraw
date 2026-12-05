@@ -48,7 +48,7 @@ layout:
 
 | Option              | Type      | Default  | Description                                                                                      |
 | ------------------- | --------- | -------- | ------------------------------------------------------------------------------------------------ |
-| `enableInteraction` | `boolean` | `true`   | Whether to enable pan and zoom interaction on the drawing.                                       |
+| `enableInteraction` | `boolean` | `true`   | Pan and zoom with the mouse, touch and zoom buttons. `false` shows the drawing as a still image. |
 | `darkMode`          | `string`  | `"auto"` | `"auto"` follows the site's light/dark mode; `"light"` or `"dark"` fix the drawing's background. |
 | `exportPadding`     | `number`  | `20`     | Padding around the drawing content in pixels.                                                    |
 

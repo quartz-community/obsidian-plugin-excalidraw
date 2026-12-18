@@ -3,6 +3,8 @@ import type { ComponentChildren } from "preact";
 
 export const ExcalidrawFrame: PageFrame = {
   name: "excalidraw",
+  // full screen: only the left sidebar beside the drawing (the layout report says so)
+  slots: ["left"],
   css: `
 .page[data-frame="excalidraw"] {
   max-width: none;

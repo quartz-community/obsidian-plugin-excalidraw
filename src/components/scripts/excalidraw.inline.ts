@@ -1,24 +1,23 @@
-// @ts-nocheck
 import { isInteractive } from "../../util/interaction";
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 5;
 const ZOOM_STEP = 0.15;
 
 function initExcalidraw() {
-  const framePage = document.querySelector(".page[data-frame='excalidraw']");
+  const framePage = document.querySelector<HTMLElement>(".page[data-frame='excalidraw']");
   if (framePage) {
     initSidebar(framePage);
     initPanZoom(framePage);
     return;
   }
 
-  const embeddedPages = document.querySelectorAll(".excalidraw-page");
+  const embeddedPages = document.querySelectorAll<HTMLElement>(".excalidraw-page");
   for (const page of embeddedPages) {
     initPanZoom(page);
   }
 }
 
-function initSidebar(page) {
+function initSidebar(page: HTMLElement) {
   const toggle = page.querySelector(".excalidraw-sidebar-toggle");
   if (!toggle) return;
 
@@ -36,9 +35,11 @@ function initSidebar(page) {
   });
 }
 
-function initPanZoom(page) {
-  const container = page.querySelector(".excalidraw-container");
-  if (!container) return;
+function initPanZoom(page: HTMLElement) {
+  const found = page.querySelector<HTMLElement>(".excalidraw-container");
+  if (!found) return;
+  // non-null in the handlers below (function declarations don't keep the narrowing)
+  const container: HTMLElement = found;
   // set up once (each set-up adds listeners); the flag goes with the cleanup on SPA navigation
   if (container.dataset.initialized === "true") return;
   container.dataset.initialized = "true";
@@ -46,8 +47,9 @@ function initPanZoom(page) {
     delete container.dataset.initialized;
   });
 
-  const svg = container.querySelector("svg");
-  if (!svg) return;
+  const foundSvg = container.querySelector<SVGSVGElement>("svg");
+  if (!foundSvg) return;
+  const svg: SVGSVGElement = foundSvg;
 
   container.style.backgroundColor = "var(--excalidraw-bg, var(--light))";
 
@@ -62,22 +64,21 @@ function initPanZoom(page) {
 
   function positionOverlays() {
     if (!overlaysContainer) return;
-    var overlays = overlaysContainer.querySelectorAll(".excalidraw-overlay");
+    var overlays = overlaysContainer.querySelectorAll<HTMLElement>(".excalidraw-overlay");
     if (overlays.length === 0) return;
 
-    var offX = parseFloat(overlaysContainer.getAttribute("data-offset-x")) || 0;
-    var offY = parseFloat(overlaysContainer.getAttribute("data-offset-y")) || 0;
+    var offX = parseFloat(overlaysContainer.getAttribute("data-offset-x") ?? "") || 0;
+    var offY = parseFloat(overlaysContainer.getAttribute("data-offset-y") ?? "") || 0;
 
     var ctm = svg.getScreenCTM();
     var containerRect = container.getBoundingClientRect();
     if (!ctm) return;
 
-    for (var i = 0; i < overlays.length; i++) {
-      var el = overlays[i];
-      var ex = parseFloat(el.getAttribute("data-x")) || 0;
-      var ey = parseFloat(el.getAttribute("data-y")) || 0;
-      var ew = parseFloat(el.getAttribute("data-w")) || 0;
-      var eh = parseFloat(el.getAttribute("data-h")) || 0;
+    for (const el of overlays) {
+      var ex = parseFloat(el.getAttribute("data-x") ?? "") || 0;
+      var ey = parseFloat(el.getAttribute("data-y") ?? "") || 0;
+      var ew = parseFloat(el.getAttribute("data-w") ?? "") || 0;
+      var eh = parseFloat(el.getAttribute("data-h") ?? "") || 0;
 
       var svgX = ex + offX;
       var svgY = ey + offY;
@@ -131,14 +132,14 @@ function initPanZoom(page) {
     positionOverlays();
   }
 
-  function handleWheel(e) {
+  function handleWheel(e: WheelEvent) {
     e.preventDefault();
     var delta = e.deltaY > 0 ? -ZOOM_STEP : ZOOM_STEP;
     zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom + delta));
     applyTransform();
   }
 
-  function handleMouseDown(e) {
+  function handleMouseDown(e: MouseEvent) {
     if (e.button !== 0) return;
     isDragging = true;
     startX = e.clientX - panX;
@@ -146,7 +147,7 @@ function initPanZoom(page) {
     container.style.cursor = "grabbing";
   }
 
-  function handleMouseMove(e) {
+  function handleMouseMove(e: MouseEvent) {
     if (!isDragging) return;
     panX = e.clientX - startX;
     panY = e.clientY - startY;
@@ -185,28 +186,28 @@ function initPanZoom(page) {
 
   var lastTouchDist = 0;
 
-  function handleTouchStart(e) {
+  function handleTouchStart(e: TouchEvent) {
     if (e.touches.length === 1) {
       isDragging = true;
-      startX = e.touches[0].clientX - panX;
-      startY = e.touches[0].clientY - panY;
+      startX = e.touches[0]!.clientX - panX;
+      startY = e.touches[0]!.clientY - panY;
     } else if (e.touches.length === 2) {
       isDragging = false;
-      var dx = e.touches[0].clientX - e.touches[1].clientX;
-      var dy = e.touches[0].clientY - e.touches[1].clientY;
+      var dx = e.touches[0]!.clientX - e.touches[1]!.clientX;
+      var dy = e.touches[0]!.clientY - e.touches[1]!.clientY;
       lastTouchDist = Math.sqrt(dx * dx + dy * dy);
     }
   }
 
-  function handleTouchMove(e) {
+  function handleTouchMove(e: TouchEvent) {
     e.preventDefault();
     if (e.touches.length === 1 && isDragging) {
-      panX = e.touches[0].clientX - startX;
-      panY = e.touches[0].clientY - startY;
+      panX = e.touches[0]!.clientX - startX;
+      panY = e.touches[0]!.clientY - startY;
       applyTransform();
     } else if (e.touches.length === 2 && lastTouchDist > 0) {
-      var dx = e.touches[0].clientX - e.touches[1].clientX;
-      var dy = e.touches[0].clientY - e.touches[1].clientY;
+      var dx = e.touches[0]!.clientX - e.touches[1]!.clientX;
+      var dy = e.touches[0]!.clientY - e.touches[1]!.clientY;
       var dist = Math.sqrt(dx * dx + dy * dy);
       var scale = dist / lastTouchDist;
       zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * scale));
@@ -246,10 +247,9 @@ document.addEventListener("nav", initExcalidraw);
 // Quartz 5.6+: a popover preview was added to the page (a drawing page, or a note embedding a
 // drawing). Only that preview is set up; earlier Quartz versions never fire the event.
 document.addEventListener("popover", function (e) {
-  var element = e.detail && e.detail.element;
+  var element = e.detail?.element;
   if (!(element instanceof HTMLElement)) return;
-  var drawings = element.querySelectorAll(".excalidraw-page");
-  for (var i = 0; i < drawings.length; i++) {
-    initPanZoom(drawings[i]);
+  for (const drawing of element.querySelectorAll<HTMLElement>(".excalidraw-page")) {
+    initPanZoom(drawing);
   }
 });

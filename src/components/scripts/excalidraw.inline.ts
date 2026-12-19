@@ -39,6 +39,12 @@ function initSidebar(page) {
 function initPanZoom(page) {
   const container = page.querySelector(".excalidraw-container");
   if (!container) return;
+  // set up once (each set-up adds listeners); the flag goes with the cleanup on SPA navigation
+  if (container.dataset.initialized === "true") return;
+  container.dataset.initialized = "true";
+  window.addCleanup(function () {
+    delete container.dataset.initialized;
+  });
 
   const svg = container.querySelector("svg");
   if (!svg) return;
@@ -237,3 +243,13 @@ function initPanZoom(page) {
 }
 
 document.addEventListener("nav", initExcalidraw);
+// Quartz 5.6+: a popover preview was added to the page (a drawing page, or a note embedding a
+// drawing). Only that preview is set up; earlier Quartz versions never fire the event.
+document.addEventListener("popover", function (e) {
+  var element = e.detail && e.detail.element;
+  if (!(element instanceof HTMLElement)) return;
+  var drawings = element.querySelectorAll(".excalidraw-page");
+  for (var i = 0; i < drawings.length; i++) {
+    initPanZoom(drawings[i]);
+  }
+});

@@ -73,7 +73,8 @@ export const ExcalidrawFrame: PageFrame = {
         <aside class="excalidraw-sidebar">
           {left.map((BodyComponent) => renderSlot(BodyComponent))}
         </aside>
-        <div class="excalidraw-stage">{renderSlot(Content)}</div>
+        {/* `popover-hint`: a link to the drawing previews the drawing */}
+        <div class="excalidraw-stage popover-hint">{renderSlot(Content)}</div>
       </div>
     );
   },
